@@ -4,7 +4,7 @@
 
 - Restore read-only operation when the relay explicitly declares federated sign-in optional. Keep rejecting mandatory, ambiguous and malformed federation policies.
 - Check live discovery on every tool call so a switch to mandatory federation takes effect without reconnecting. Keep normal signed requests and channel and attachment access checks.
-- Refresh locked dependencies so the release audit passes. The Zod 4 update preserves the existing stored profile format.
+- Refresh locked dependencies so the release audit passes. The Zod 4 update preserves stored profiles and accepted channel ID formats.
 - Add policy regression tests, an optional-federation STDIO fixture and upgrade guidance that reuses the existing profile.
 
 ## 0.1.0-alpha.3 — uploaded documents and readable research

@@ -4,7 +4,8 @@ import { z } from 'zod';
 import { ReaderError } from './errors.js';
 
 export const hex = z.string().regex(/^[a-f0-9]{64}$/);
-export const channelId = z.string().uuid();
+// Preserve the UUID-shaped IDs previously accepted by Zod 3.
+export const channelId = z.guid();
 export const eventSchema = z.object({
   id: hex, pubkey: hex, sig: z.string().regex(/^[a-f0-9]{128}$/),
   kind: z.number().int().nonnegative(), created_at: z.number().int().nonnegative(),

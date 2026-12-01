@@ -5,8 +5,13 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { BuzzClient, boundedBody } from '../src/client.js';
 import { BuzzReader } from '../src/reader.js';
 import { createServer } from '../src/server.js';
-import { authHeader, hash, normalizeRelay } from '../src/protocol.js';
+import { authHeader, channelId, hash, normalizeRelay } from '../src/protocol.js';
 import { fixture,A,B,DM } from './fixture.js';
+
+test('channel addresses retain the previous UUID-shaped ID format',()=>{
+  assert.equal(channelId.parse('11111111-1111-1111-1111-111111111111'),'11111111-1111-1111-1111-111111111111');
+  assert.equal(channelId.safeParse('../query').success,false);
+});
 
 test('two synthetic identities cannot cross private history, IDs, DMs, search, threads or attachments',async t=>{
   const f=await fixture();t.after(f.close);
