@@ -9,6 +9,7 @@ Sources used for the initial design. Upstream behavior can change; verify suppor
 - [Media snapshot](https://github.com/block/buzz/blob/85b7331784804fbf9bb07df4199d4dc6a2b42ade/crates/buzz-relay/src/api/media.rs): relay-member media reads; connector attachment provenance is an additional requirement.
 - [NIP-OA](https://github.com/block/buzz/blob/main/docs/nips/NIP-OA.md): owner attestation and its non-impersonation boundary.
 - [NIP-FI snapshot](https://github.com/block/buzz/blob/85b7331784804fbf9bb07df4199d4dc6a2b42ade/docs/nips/NIP-FI.md): additional federated authentication requirements.
+- [NIP-FI discovery](https://github.com/block/buzz/blob/main/docs/nips/NIP-FI.md#discovery): the optional descriptor and host-specific `requires_nip_fi` policy.
 - [Official OpenAI MCP documentation](https://learn.chatgpt.com/docs/extend/mcp?surface=cli): local MCP configuration.
 - [Claude Code MCP documentation](https://code.claude.com/docs/en/mcp): MCP connections and configuration.
 - [Official MCP SDK transport documentation](https://ts.sdk.modelcontextprotocol.io/v2/clients/connect): local STDIO and HTTP transports.

@@ -1,6 +1,6 @@
 # Source installation and connection
 
-Public source alpha 0.1.0-alpha.3. Read VERIFICATION.md and SUPPORTED_VERSION.json first. Requires Git, Node.js 24.14+ within Node 24, and a working OS credential store. No npm package exists. The merged default branch supports source installation with browser or Terminal setup. Public repository access needs no GitHub invitation; relay access still requires each user's own identity.
+Public source alpha 0.1.0-alpha.4. Read VERIFICATION.md and SUPPORTED_VERSION.json first. Requires Git, Node.js 24.14+ within Node 24, and a working OS credential store. No npm package exists. The merged default branch supports source installation with browser or Terminal setup. Public repository access needs no GitHub invitation; relay access still requires each user's own identity.
 
 ## Assistant-led preparation
 
@@ -70,9 +70,13 @@ The profile is disabled before key deletion. Readers check profiles before/after
 
 status reports public config only; doctor performs discovery and one authenticated query. Neither proves full coverage. --help lists commands. CONFIG_BUSY means another setup owns the lock; after an interrupted setup, confirm none is running before removing only the connector provisioning.lock.
 
+### Federated sign-in errors
+
+If an older connector returns `UNSUPPORTED_AUTH` on a relay that explicitly advertises optional federation, update the connector and reconnect using the steps below. Run `doctor` and verify a real read in the new MCP connection. If the updated connector reports that federation is required, invalid, or unspecified, contact the relay operator to confirm the host policy. Required federated sign-in remains unsupported. A relay denial after signed authentication is a separate access issue. Check the selected identity, relay and membership without changing them to force a passing check.
+
 ## Updating an existing installation
 
-Preserve the registered executable path, profile, OS credential entry and unrelated client configuration. Check the installation checkout is clean, record its current commit and preparation metadata, then fast-forward to the reviewed default-branch source and run `npm run prepare-local` with the supported Node runtime. Do not rerun credential provisioning for this document-reader update. Existing MCP processes retain their old tool schema/code: reconnect the Buzz Context MCP or restart the client after preparation. Verify a new STDIO connection reports the updated version and attachment section parameters. For rollback, restore the recorded previous source, prepare it and reconnect. Never pull over a dirty checkout.
+Preserve the registered executable path, profile, OS credential entry and unrelated client configuration. Check the installation checkout is clean, record its current commit and preparation metadata, then fast-forward to the reviewed default-branch source and run `npm run prepare-local` with the supported Node runtime. Reuse the existing credential entry. Reconnect the Buzz Context MCP or restart the client after preparation so a new process loads the update. Run `doctor`, confirm the updated version via `connection_status`, and verify a representative read from the intended relay. For rollback, restore the recorded previous source, prepare it and reconnect. Never pull over a dirty checkout.
 
 ## Install the companion skills and verify
 

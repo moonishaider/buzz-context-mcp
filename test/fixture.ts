@@ -6,7 +6,7 @@ export const A='11111111-1111-4111-8111-111111111111';
 export const B='22222222-2222-4222-8222-222222222222';
 export const PUBLIC='33333333-3333-4333-8333-333333333333';
 export const DM='44444444-4444-4444-8444-444444444444';
-export async function fixture(){
+export async function fixture(capabilities: Record<string, unknown> = {}){
   const alice=generateSecretKey(),bob=generateSecretKey(),relayKey=generateSecretKey();
   const ap=getPublicKey(alice),bp=getPublicKey(bob);
   const allowed=new Map([[ap,new Set([A,PUBLIC,DM])],[bp,new Set([B,PUBLIC])]]);
@@ -17,7 +17,7 @@ export async function fixture(){
   let leaked:Event|undefined;let redirect=false;let oversized=false;let status=200;
   const server=createServer(async(req,res)=>{
     const origin=`http://127.0.0.1:${(server.address() as {port:number}).port}`;
-    if(req.method==='GET'&&req.url==='/'){res.setHeader('Content-Type','application/nostr+json');res.end(JSON.stringify({name:'Synthetic fixture',supported_nips:[11,42,50]}));return;}
+    if(req.method==='GET'&&req.url==='/'){res.setHeader('Content-Type','application/nostr+json');res.end(JSON.stringify({name:'Synthetic fixture',supported_nips:[11,42,50],...capabilities}));return;}
     const chunks:Buffer[]=[];for await(const chunk of req)chunks.push(Buffer.from(chunk));const body=Buffer.concat(chunks).toString();
     let auth:Event;
     try{

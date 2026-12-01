@@ -19,6 +19,6 @@ Files reside in src/. Profile keys are identified by profile, relay and public i
 
 Provisioning checks identity and performs discovery/authentication before storing. Disconnect disables the public profile first, then deletes its credential; failure leaves a retryable disabled profile. Readers stop when their profile disappears or changes.
 
-Global message searches recheck each returned channel; no persistent ACL/content cache exists. Attachments require a parent before/after download and hash verification. Additional advertised enterprise authentication is refused.
+Global message searches recheck each returned channel; no persistent ACL/content cache exists. Attachments require a parent before/after download and hash verification. Relay discovery checks the host-specific `requires_nip_fi` admission policy separately from NIP-FI capability. Explicit `false` permits the existing signed HTTP and media reads. Explicit `true`, a non-boolean policy, or an advertisement without a policy is refused before protected MCP reads. Legacy relays without a federation advertisement retain signed authentication.
 
 The synthetic test relay verifies client behavior; it is not production Buzz and cannot establish identical deployed permission semantics. Fixtures are excluded from package files. private=true prevents accidental npm publication. Dependencies and Actions are pinned; installation skips lifecycle scripts.

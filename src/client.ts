@@ -58,8 +58,25 @@ export class BuzzClient {
   async discovery(): Promise<unknown> {
     const {bytes} = await this.#request(this.relay+'/',{method:'GET',headers:{Accept:'application/nostr+json'}},65536);
     let data: unknown; try { data = JSON.parse(new TextDecoder().decode(bytes)); } catch { throw new ReaderError('UNSUPPORTED_RELAY','Relay did not return a NIP-11 capability document.'); }
-    // Presence does not prove enforcement, but refusing unsupported advertised enterprise mode is safer than guessing.
-    if (data && typeof data === 'object' && 'federated_identity' in data) throw new ReaderError('UNSUPPORTED_AUTH','This relay advertises federated identity; v1 does not support its enterprise assertion flow.');
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      throw new ReaderError('UNSUPPORTED_RELAY','Relay did not return a NIP-11 capability document.');
+    }
+
+    // NIP-FI advertises capability separately from the host's admission policy.
+    // Allow optional federation only when the relay explicitly says it is optional.
+    if ('requires_nip_fi' in data && typeof data.requires_nip_fi !== 'boolean') {
+      throw new ReaderError('UNSUPPORTED_AUTH','The relay returned an invalid federated identity requirement.');
+    }
+    if ('requires_nip_fi' in data && data.requires_nip_fi === true) {
+      throw new ReaderError('UNSUPPORTED_AUTH','This relay requires federated sign-in, which Buzz Context MCP does not support.');
+    }
+    const limitation = 'limitation' in data ? data.limitation : undefined;
+    const advertisesFederation = 'federated_identity' in data ||
+      (limitation !== null && typeof limitation === 'object' &&
+        'federated_identity' in limitation && limitation.federated_identity !== false);
+    if (advertisesFederation && !('requires_nip_fi' in data)) {
+      throw new ReaderError('UNSUPPORTED_AUTH','The relay advertises federated identity without saying whether it is required.');
+    }
     return data;
   }
   async media(url: string, expectedHash: string): Promise<{bytes:Uint8Array;type:string}> {

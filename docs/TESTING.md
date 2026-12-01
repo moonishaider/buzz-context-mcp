@@ -8,6 +8,8 @@ Use two identities with different private channels and DMs. Verify private isola
 
 Verify malformed signatures, changed request bodies, stale/replayed authentication, wrong origins, redirects, unexpected authentication requirements and secure-store failure. Ensure credentials never appear in results, logs, arguments or serialized config. Reject arbitrary signing and writes regardless of tool annotations.
 
+Check legacy discovery, explicit optional federation, required federation, ambiguous or malformed policy, and a relay switching from optional to required during an open MCP session. Confirm required or uncertain policies stop before a signed query and that optional federation still requires normal authenticated reads. Keep production workspace details out of fixtures, CI and public reports.
+
 ## Required functional tests
 
 History and thread pagination must handle equal timestamps without missing/duplicating content. Search must report its actual coverage. Test edits, deleted content, inaccessible/missing parents, timeouts, limits, unsupported formats and bounded extraction. If encrypted DM handling is unavailable, return an explicit unsupported result.

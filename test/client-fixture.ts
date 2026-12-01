@@ -4,7 +4,11 @@ import { BuzzClient } from '../src/client.js';
 import { BuzzReader } from '../src/reader.js';
 import { createServer } from '../src/server.js';
 import { fixture } from './fixture.js';
-const f=await fixture();
+const f=await fixture(process.argv.includes('--optional-federation') ? {
+  requires_nip_fi:false,
+  federated_identity:{core:'client-attached'},
+  limitation:{federated_identity:true},
+} : {});
 const client=new BuzzClient(f.origin,f.alice,{testLoopback:true});
 const server=createServer(new BuzzReader(client));
 let stopped=false;
