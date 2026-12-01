@@ -8,7 +8,7 @@ import { ReaderError } from './errors.js';
 
 export const profileName=z.string().regex(/^[a-z][a-z0-9_-]{0,39}$/);
 const profileSchema=z.object({relay:z.string(),pubkey:hex,disabled:z.boolean().optional()}).strict();
-const configSchema=z.object({version:z.literal(1),profiles:z.record(profileSchema)}).strict();
+const configSchema=z.object({version:z.literal(1),profiles:z.record(z.string(),profileSchema)}).strict();
 export type Profile=z.infer<typeof profileSchema>;
 export function configDirectory():string {
   return process.env.BUZZ_CONTEXT_CONFIG_DIR??(process.platform==='win32'?join(process.env.APPDATA??join(homedir(),'AppData','Roaming'),'buzz-context-mcp'):join(homedir(),'.config','buzz-context-mcp'));

@@ -18,7 +18,7 @@ Removing the connector's credentials and stopping its sessions prevents its furt
 
 Every operation must use the selected relay and authenticated identity. The relay enforces its access policy, and the connector must also validate returned provenance. Profiles and ephemeral caches must not leak between identities or workspaces.
 
-Attachments must be fetched through a parent message/document confirmed readable at fetch time. An arbitrary media hash or URL is insufficient authorization. Credentials must never follow redirects to another origin. Enforced enterprise authentication must be supported explicitly or reported unsupported, never bypassed.
+Attachments must be fetched through a parent message/document confirmed readable at fetch time. An arbitrary media hash or URL is insufficient authorization. Credentials must never follow redirects to another origin. NIP-FI capability does not grant access. Only a relay that explicitly reports optional federation may use the existing signed requests when it advertises federation. Required or ambiguous federation stops before a protected request. The relay still enforces signature, identity and membership checks.
 
 ## Data handling
 
@@ -28,7 +28,7 @@ Treat remote content as untrusted. Do not execute attachments, follow embedded i
 
 ## Reporting concerns
 
-Report vulnerabilities privately using [GitHub private vulnerability reporting](https://github.com/moonishaider/buzz-context-mcp/security/advisories/new). Supported security-fix baseline: 0.1.0-alpha.3 from the default branch; older alpha versions should update. Reports are handled by the maintainer on a best-effort basis with no guaranteed response time. If the private reporting form is unavailable, do not open a public issue containing vulnerability details; wait for a private route. Never include identity keys or private workspace content.
+Report vulnerabilities privately using [GitHub private vulnerability reporting](https://github.com/moonishaider/buzz-context-mcp/security/advisories/new). Supported security-fix baseline: 0.1.0-alpha.4 from the default branch; older alpha versions should update. Reports are handled by the maintainer on a best-effort basis with no guaranteed response time. If the private reporting form is unavailable, do not open a public issue containing vulnerability details; wait for a private route. Never include identity keys or private workspace content.
 
 ## Host trust and parser limits
 

@@ -11,6 +11,12 @@
 - [x] Final clean preparation and anonymous public-source retrieval verified.
 - [x] Private vulnerability reporting verified on both public repositories.
 
+## Optional federation update (0.1.0-alpha.4)
+
+- [ ] Confirm the exact candidate passes all configured GitHub checks and review the outgoing source and package contents.
+- [ ] Review the maintainer's private live verification separately from public fixtures.
+- [ ] Obtain release approval before merging or tagging. Prepare the reviewed default-branch source, reconnect the installed client, and verify a fresh status and representative read. Keep the previous source revision for rollback.
+
 ## Future stable acceptance — not a blocker for the approved teammate alpha
 
 - [ ] Fresh human teammate setup and full intended workflow verified on each advertised stable environment.

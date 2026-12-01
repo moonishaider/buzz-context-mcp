@@ -1,8 +1,12 @@
 # Verification and support
 
+## Optional federation compatibility (0.1.0-alpha.4)
+
+Regression tests cover legacy, optional, required, missing and malformed policy signals. They also verify that a policy change to required stops a subsequent tool call on the same MCP connection. The subprocess test uses a synthetic relay advertising optional federation and confirms allowed and denied history reads through STDIO. The candidate passed all 44 local tests with native Keychain checks, plus type checking, lint and build, on macOS ARM64 with Node 24.14. The pinned dependency audit found zero advisories at validation time. See the release PR checks for additional platform results.
+
 ## Current distribution
 
-Public source alpha **0.1.0-alpha.3**, installed from the merged default branch. The maintainer authorized public visibility for the connector and skills repositories on October 15, 2026 (local date); internal documentation remains private. No npm package is published. Public availability is not a stable compatibility claim.
+Public alpha source installation uses the merged default branch and the version in [SUPPORTED_VERSION.json](../SUPPORTED_VERSION.json). The maintainer authorized public visibility for the connector and skills repositories on October 15, 2026 (local date); internal documentation remains private. No npm package is published. Public availability is not a stable compatibility claim.
 
 ## Evidence
 

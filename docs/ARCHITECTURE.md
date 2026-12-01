@@ -30,7 +30,7 @@ NIP-42 exists for WebSocket authentication; v1 primarily uses HTTP. NIP-OA owner
 
 Bind workspace state to relay plus public identity. Verify parent access again for attachments. Do not expose arbitrary blob reads. Membership removal, cache invalidation and visibility behavior must be tested.
 
-Probe documented capabilities rather than trusting a version string alone. Enterprise relays may require additional identity assertions. Unsupported authentication must produce a clear error and deny access. Never infer that upstream source equals a deployed relay version.
+Probe documented capabilities rather than trusting a version string alone. Enterprise relays may require additional identity assertions. A relay that advertises NIP-FI and explicitly declares it optional can use the existing signed read flow. A required, invalid, or unspecified requirement on an advertising relay produces a clear error and denies access. Never infer that upstream source equals a deployed relay version.
 
 The initial design lacks a verified independently revocable read-only credential flow. Future signer integration or supported scoped authorization can reduce key-custody exposure; neither is claimed implemented.
 
